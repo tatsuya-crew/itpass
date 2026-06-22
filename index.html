@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITパスポート 模擬試験100問</title>
+    <style>
+        :root {
+            --primary-color: #0066cc;
+            --success-color: #2ecc71;
+            --error-color: #e74c3c;
+            --gray-color: #f4f6f7;
+            --text-color: #2c3e50;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            background-color: #eef2f5;
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .quiz-container {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 650px;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--gray-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-header h1 {
+            font-size: 1.2rem;
+            margin: 0;
+            color: var(--primary-color);
+        }
+
+        .progress {
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .answers-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .answer-btn {
+            background-color: #fff;
+            border: 2px solid #dcdde1;
+            border-radius: 8px;
+            padding: 15px 20px;
+            font-size: 1rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        .answer-btn:hover:not(:disabled) {
+            background-color: var(--gray-color);
+            border-color: var(--primary-color);
+        }
+
+        .answer-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        /* 正解・不正解のスタイル */
+        .answer-btn.correct {
+            background-color: #e8f8f5;
+            border-color: var(--success-color);
+            color: var(--success-color);
+        }
+
+        .answer-btn.wrong {
+            background-color: #fdedec;
+            border-color: var(--error-color);
+            color: var(--error-color);
+        }
+
+        .result-panel {
+            background-color: var(--gray-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: none;
+        }
+
+        .result-status {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .result-status.correct-text { color: var(--success-color); }
+        .result-status.wrong-text { color: var(--error-color); }
+
+        .explanation-box {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .footer-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .next-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 24px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            display: none;
+        }
+
+        .next-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* スコア画面用 */
+        .score-screen {
+            text-align: center;
+            display: none;
+        }
+
+        .score-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .score-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--text-color);
+            margin-bottom: 30px;
+        }
+
+        .restart-btn {
+            background-color: var(--text-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 24px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <div id="quiz-screen">
+            <div class="quiz-header">
+                <h1 id="question-id">問題ID</h1>
+                <div class="progress" id="progress-text">0 / 0</div>
+            </div>
+            <div class="question-text" id="question-text">問題を読み込み中...</div>
+            <div class="answers-container" id="answers-container">
+                </div>
+            <div class="result-panel" id="result-panel">
+                <div id="result-status" class="result-status">正解 / 不正解</div>
+                <div id="explanation-text" class="explanation-box">解説文</div>
+            </div>
+            <div class="footer-actions">
+                <button id="next-btn" class="next-btn">次の問題へ</button>
+            </div>
+        </div>
+
+        <div id="score-screen" class="score-screen">
+            <div class="score-title">結果発表</div>
+            <div class="score-number" id="final-score">0 / 100問 正解</div>
+            <button id="restart-btn" class="restart-btn">最初から解き直す</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
